@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GdannyS5Online.Views.vPersona"
+             Title="vPersona"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <!-- Título principal -->
+        <Label Text="SEMANA 5: BASES DE DATOS LOCALES SQLITE"
+               VerticalOptions="Center"
+               HorizontalOptions="Center"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="Blue" />
+
+        <!-- Entrada de nombre -->
+        <Entry x:Name="txtNombre"
+               Placeholder="Ingresa el nombre"
+               FontSize="16"
+               TextColor="Black"
+               PlaceholderColor="Gray" />
+
+        <!-- Contenedor principal -->
+        <Grid RowSpacing="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Botón para agregar persona -->
+            <Button x:Name="btnAgregar"
+                    Text="Agregar Persona"
+                    Clicked="btnAgregar_Clicked"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Grid.Row="0"/>
+
+            <!-- Botón para actualizar persona -->
+            <Button x:Name="btnActualizar"
+                    Text="Actualizar Persona"
+                    Clicked="btnActualizar_Clicked"
+                    BackgroundColor="#F29F05"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Grid.Row="1"/>
+
+            <!-- Botón para eliminar persona -->
+            <Button x:Name="btnEliminar"
+                    Text="Eliminar Persona"
+                    Clicked="btnEliminar_Clicked"
+                    BackgroundColor="#D32F2F"
+                    TextColor="White"
+                    CornerRadius="8"
+                    Grid.Row="2"/>
+
+            <!-- Mensaje de estado -->
+            <Label x:Name="lblMensaje"
+                   Grid.Row="3"
+                   TextColor="DarkGreen"
+                   FontAttributes="Bold"
+                   FontSize="14"
+                   HorizontalOptions="Center"/>
+
+            <!-- Lista de personas -->
+            <CollectionView x:Name="listaPersonas"
+                            Grid.Row="4"
+                            SelectionMode="Single"
+                            SelectionChanged="listaPersonas_SelectionChanged"
+                            Margin="0,10,0,0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnSpacing="10" BackgroundColor="#F2F2F2" Margin="0,2,0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="50"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Label Text="{Binding Id}"
+                                   FontAttributes="Bold"
+                                   TextColor="DarkBlue"
+                                   Grid.Column="0" />
+
+                            <Label Text="{Binding Nombre}"
+                                   TextColor="Black"
+                                   Grid.Column="1" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
